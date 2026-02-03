@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Air Cast - Mini Project</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            margin-bottom: 10px;
+        }
+        textarea {
+            width: 80%;
+            height: 100px;
+            border-radius: 10px;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background: #00ffcc;
+            color: black;
+        }
+        .display {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1> Air Cast</h1>
+    <p>Type a message and cast it to all tabs</p>
+    <textarea id="message" placeholder="Enter message to cast..."></textarea><br>
+    <button onclick="castMessage()">Cast</button>
+    <div class="display" id="displayBox">
+        Waiting for cast...
+    </div>
+    <script>
+        function castMessage() {
+            const msg = document.getElementById("message").value;
+            localStorage.setItem("aircast_message", msg);
+        }
+        window.addEventListener("storage", function () {
+            const receivedMsg = localStorage.getItem("aircast_message");
+            document.getElementById("displayBox").innerText = receivedMsg || "Waiting for cast...";
+        });
+const initialMsg = localStorage.getItem("aircast_message");
+        if (initialMsg) {
+            document.getElementById("displayBox").innerText = initialMsg;
+        }
+    </script>
+</body>
+</html>
